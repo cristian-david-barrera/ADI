@@ -80,45 +80,53 @@ export function BoletaFilters({ filters, onFiltersChange }: BoletaFiltersProps) 
         <div className={styles.advancedFilters}>
           <div className={styles.advancedGrid}>
             <div className={styles.filterField}>
-              <label>DNI del infractor</label>
-              <input
-                type="number"
-                placeholder="12345678"
-                value={filters.dni_infractor || ''}
-                onChange={(e) => handleFilterChange('dni_infractor', e.target.value ? Number(e.target.value) : undefined)}
-                className={styles.filterInput}
-              />
+              <label>
+                DNI del infractor
+                <input
+                  type="number"
+                  placeholder="12345678"
+                  value={filters.dni_infractor || ''}
+                  onChange={(e) => handleFilterChange('dni_infractor', e.target.value ? Number(e.target.value) : undefined)}
+                  className={styles.filterInput}
+                />
+              </label>
             </div>
 
             <div className={styles.filterField}>
-              <label>Agente emisor</label>
-              <input
-                type="text"
-                placeholder="Nombre del agente"
-                value={filters.agente_emisor || ''}
-                onChange={(e) => handleFilterChange('agente_emisor', e.target.value || undefined)}
-                className={styles.filterInput}
-              />
+              <label>
+                Agente emisor
+                <input
+                  type="text"
+                  placeholder="Nombre del agente"
+                  value={filters.agente_emisor || ''}
+                  onChange={(e) => handleFilterChange('agente_emisor', e.target.value || undefined)}
+                  className={styles.filterInput}
+                />
+              </label>
             </div>
 
             <div className={styles.filterField}>
-              <label>Fecha desde</label>
-              <input
-                type="date"
-                value={filters.fecha_desde || ''}
-                onChange={(e) => handleFilterChange('fecha_desde', e.target.value || undefined)}
-                className={styles.filterInput}
-              />
+              <label>
+                Fecha desde
+                <input
+                  type="date"
+                  value={filters.fecha_desde || ''}
+                  onChange={(e) => handleFilterChange('fecha_desde', e.target.value || undefined)}
+                  className={styles.filterInput}
+                />
+              </label>
             </div>
 
             <div className={styles.filterField}>
-              <label>Fecha hasta</label>
-              <input
-                type="date"
-                value={filters.fecha_hasta || ''}
-                onChange={(e) => handleFilterChange('fecha_hasta', e.target.value || undefined)}
-                className={styles.filterInput}
-              />
+              <label>
+                Fecha hasta
+                <input
+                  type="date"
+                  value={filters.fecha_hasta || ''}
+                  onChange={(e) => handleFilterChange('fecha_hasta', e.target.value || undefined)}
+                  className={styles.filterInput}
+                />
+              </label>
             </div>
           </div>
         </div>

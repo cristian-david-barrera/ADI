@@ -115,62 +115,70 @@ export function EditUserForm({ user, onSuccess, onCancel }: EditUserFormProps) {
             <h3 className={styles.sectionTitle}>👤 Información Personal</h3>
             <div className={styles.formGrid}>
               <div className={styles.formGroup}>
-                <label className={styles.label}>Nombre</label>
-                <input
-                  type="text"
-                  className={`${styles.input} ${errors.nombre ? styles.inputError : ''}`}
-                  {...register('nombre', {
-                    required: 'El nombre es requerido',
-                    minLength: { value: 2, message: 'Mínimo 2 caracteres' }
-                  })}
-                />
-                {errors.nombre && (
-                  <span className={styles.fieldError}>{errors.nombre.message}</span>
-                )}
+                <label className={styles.label}>
+                  Nombre
+                  <input
+                    type="text"
+                    className={`${styles.input} ${errors.nombre ? styles.inputError : ''}`}
+                    {...register('nombre', {
+                      required: 'El nombre es requerido',
+                      minLength: { value: 2, message: 'Mínimo 2 caracteres' }
+                    })}
+                  />
+                  {errors.nombre && (
+                    <span className={styles.fieldError}>{errors.nombre.message}</span>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>Apellido</label>
-                <input
-                  type="text"
-                  className={`${styles.input} ${errors.apellido ? styles.inputError : ''}`}
-                  {...register('apellido', {
-                    required: 'El apellido es requerido',
-                    minLength: { value: 2, message: 'Mínimo 2 caracteres' }
-                  })}
-                />
-                {errors.apellido && (
-                  <span className={styles.fieldError}>{errors.apellido.message}</span>
-                )}
+                <label className={styles.label}>
+                  Apellido
+                  <input
+                    type="text"
+                    className={`${styles.input} ${errors.apellido ? styles.inputError : ''}`}
+                    {...register('apellido', {
+                      required: 'El apellido es requerido',
+                      minLength: { value: 2, message: 'Mínimo 2 caracteres' }
+                    })}
+                  />
+                  {errors.apellido && (
+                    <span className={styles.fieldError}>{errors.apellido.message}</span>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>DNI</label>
-                <input
-                  type="number"
-                  className={`${styles.input} ${errors.dni ? styles.inputError : ''}`}
-                  {...register('dni', {
-                    required: 'El DNI es requerido',
-                    min: { value: 1000000, message: 'DNI inválido' }
-                  })}
-                />
-                {errors.dni && (
-                  <span className={styles.fieldError}>{errors.dni.message}</span>
-                )}
+                <label className={styles.label}>
+                  DNI
+                  <input
+                    type="number"
+                    className={`${styles.input} ${errors.dni ? styles.inputError : ''}`}
+                    {...register('dni', {
+                      required: 'El DNI es requerido',
+                      min: { value: 1000000, message: 'DNI inválido' }
+                    })}
+                  />
+                  {errors.dni && (
+                    <span className={styles.fieldError}>{errors.dni.message}</span>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>EMAIL</label>
-                <input
-                  type="text"
-                  className={`${styles.input} ${errors.domicilio ? styles.inputError : ''}`}
-                  {...register('domicilio', {
-                    required: 'El domicilio es requerido'
-                  })}
-                />
-                {errors.domicilio && (
-                  <span className={styles.fieldError}>{errors.domicilio.message}</span>
-                )}
+                <label className={styles.label}>
+                  EMAIL
+                  <input
+                    type="text"
+                    className={`${styles.input} ${errors.domicilio ? styles.inputError : ''}`}
+                    {...register('domicilio', {
+                      required: 'El domicilio es requerido'
+                    })}
+                  />
+                  {errors.domicilio && (
+                    <span className={styles.fieldError}>{errors.domicilio.message}</span>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
@@ -196,18 +204,20 @@ export function EditUserForm({ user, onSuccess, onCancel }: EditUserFormProps) {
               <h3 className={styles.sectionTitle}>⚙️ Configuración de Cuenta</h3>
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  <label className={styles.label}>Usuario</label>
-                  <input
-                    type="text"
-                    className={`${styles.input} ${errors.usuario ? styles.inputError : ''}`}
-                    {...register('usuario', {
-                      required: 'El usuario es requerido',
-                      minLength: { value: 3, message: 'Mínimo 3 caracteres' }
-                    })}
-                  />
-                  {errors.usuario && (
-                    <span className={styles.fieldError}>{errors.usuario.message}</span>
-                  )}
+                  <label className={styles.label}>
+                    Usuario
+                    <input
+                      type="text"
+                      className={`${styles.input} ${errors.usuario ? styles.inputError : ''}`}
+                      {...register('usuario', {
+                        required: 'El usuario es requerido',
+                        minLength: { value: 3, message: 'Mínimo 3 caracteres' }
+                      })}
+                    />
+                    {errors.usuario && (
+                      <span className={styles.fieldError}>{errors.usuario.message}</span>
+                    )}
+                  </label>
                 </div>
 
                 <div className={styles.formGroup}>
@@ -244,26 +254,28 @@ export function EditUserForm({ user, onSuccess, onCancel }: EditUserFormProps) {
               <h3 className={styles.sectionTitle}>🔐 Cambiar Contraseña</h3>
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  <label className={styles.label}>Nueva Contraseña</label>
-                  <input
-                    type="password"
-                    className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
-                    placeholder="Dejar vacío para mantener la actual"
-                    {...register('newPassword', {
-                      minLength: { 
-                        value: 4, 
-                        message: 'La contraseña debe tener al menos 4 caracteres' 
-                      }
-                    })}
-                  />
-                  {errors.newPassword && (
-                    <span className={styles.fieldError}>{errors.newPassword.message}</span>
-                  )}
-                  {newPassword && newPassword.length > 0 && (
-                    <div className={styles.passwordHint}>
-                      💡 La contraseña será hasheada automáticamente
-                    </div>
-                  )}
+                  <label className={styles.label}>
+                    Nueva Contraseña
+                    <input
+                      type="password"
+                      className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
+                      placeholder="Dejar vacío para mantener la actual"
+                      {...register('newPassword', {
+                        minLength: { 
+                          value: 4, 
+                          message: 'La contraseña debe tener al menos 4 caracteres' 
+                        }
+                      })}
+                    />
+                    {errors.newPassword && (
+                      <span className={styles.fieldError}>{errors.newPassword.message}</span>
+                    )}
+                    {newPassword && newPassword.length > 0 && (
+                      <div className={styles.passwordHint}>
+                        💡 La contraseña será hasheada automáticamente
+                      </div>
+                    )}
+                  </label>
                 </div>
               </div>
             </div>

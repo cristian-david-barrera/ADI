@@ -1,0 +1,53 @@
+.contextMenu {
+  position: fixed;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+  z-index: 10002;
+  min-width: 200px;
+  border: 1px solid #e5e7eb;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  gap: 10px;
+  font-size: 14px;
+  color: #374151;
+  transition: background-color 0.15s;
+}
+
+.menuItem:hover:not(.disabled) {
+  background: #f3f4f6;
+}
+
+.menuItem.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.itemIcon {
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+.itemLabel {
+  flex: 1;
+  font-weight: 500;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+

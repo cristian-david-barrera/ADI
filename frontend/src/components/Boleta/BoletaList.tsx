@@ -4,6 +4,8 @@ import type { Boleta, BoletaFilters } from '../../types/boleta';
 import { ESTADOS_BOLETA } from '../../types/boleta';
 import { EditBoletaForm } from './EditBoletaForm';
 import { BoletaFilters as BoletaFiltersComponent } from './BoletaFilters';
+import { ContextMenu, type ContextMenuItem } from '../IntelligentContext/ContextMenu';
+import { useIntelligentContext } from '../../hooks/useIntelligentContext';
 import styles from './BoletaList.module.css';
 
 interface BoletaListProps {
@@ -24,6 +26,7 @@ export function BoletaList({ onCreateBoleta, onEditBoleta, onRefresh }: BoletaLi
   });
   const [filters, setFilters] = useState<BoletaFilters>({});
   const [editingBoleta, setEditingBoleta] = useState<Boleta | null>(null);
+  const { showContextMenu, closeContextMenu, contextMenu } = useIntelligentContext();
 
   const loadBoletas = async (newFilters: BoletaFilters = filters) => {
     setLoading(true);
@@ -102,6 +105,45 @@ export function BoletaList({ onCreateBoleta, onEditBoleta, onRefresh }: BoletaLi
     }
   };
 
+  const handleContextMenu = (e: React.MouseEvent, boleta: Boleta) => {
+    e.preventDefault();
+    const items: ContextMenuItem[] = [
+      {
+        id: 'edit',
+        label: 'Editar Boleta',
+        icon: '✏️',
+        action: () => handleEdit(boleta)
+      }
+    ];
+
+    if (boleta.estado === 'pendiente') {
+      items.push({
+        id: 'mark-paid',
+        label: 'Marcar como Pagada',
+        icon: '💰',
+        action: () => handleMarkAsPaid(boleta.id)
+      });
+    }
+
+    if (boleta.estado !== 'anulada') {
+      items.push({
+        id: 'divider-1',
+        label: '',
+        icon: '',
+        divider: true,
+        action: () => {}
+      });
+      items.push({
+        id: 'delete',
+        label: 'Anular Boleta',
+        icon: '🗑️',
+        action: () => handleDelete(boleta.id)
+      });
+    }
+
+    showContextMenu(items, { x: e.clientX, y: e.clientY });
+  };
+
   const getEstadoInfo = (estado: string) => {
     return ESTADOS_BOLETA.find(e => e.value === estado) || ESTADOS_BOLETA[0];
   };
@@ -177,7 +219,11 @@ export function BoletaList({ onCreateBoleta, onEditBoleta, onRefresh }: BoletaLi
                 {boletas.map((boleta) => {
                   const estadoInfo = getEstadoInfo(boleta.estado);
                   return (
-                    <tr key={boleta.id}>
+                    <tr 
+                      key={boleta.id}
+                      onContextMenu={(e) => handleContextMenu(e, boleta)}
+                      style={{ cursor: 'context-menu' }}
+                    >
                       <td>
                         <div className={styles.boletaNumber}>
                           {boleta.numero_boleta}
@@ -288,6 +334,15 @@ export function BoletaList({ onCreateBoleta, onEditBoleta, onRefresh }: BoletaLi
           boleta={editingBoleta}
           onSuccess={handleEditSuccess}
           onCancel={handleEditCancel}
+        />
+      )}
+
+      {/* Context Menu */}
+      {contextMenu && (
+        <ContextMenu
+          items={contextMenu.items}
+          position={contextMenu.position}
+          onClose={closeContextMenu}
         />
       )}
     </div>

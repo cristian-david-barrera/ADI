@@ -1,12 +1,12 @@
-
 import { useAuth } from '../../context/AuthContext';
 import styles from './Navbar.module.css';
 
 interface NavbarProps {
   onLogout?: () => void;
+  onSearchClick?: () => void;
 }
 
-export function Navbar({ onLogout }: NavbarProps) {
+export function Navbar({ onLogout, onSearchClick }: NavbarProps) {
   const { user, logout } = useAuth();
 
   const handleLogout = () => {
@@ -33,6 +33,14 @@ export function Navbar({ onLogout }: NavbarProps) {
         </div>
         
         <div className={styles.navRight}>
+          <button
+            onClick={onSearchClick}
+            className={styles.searchButton}
+            title="Buscar (Ctrl+F)"
+            aria-label="Buscar"
+          >
+            🔍
+          </button>
           <span className={styles.welcomeText}>
             Bienvenido, <strong>{user?.nombre} {user?.apellido}</strong>
           </span>

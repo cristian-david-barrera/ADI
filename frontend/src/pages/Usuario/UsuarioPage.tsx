@@ -4,6 +4,7 @@ import { UserList } from '../../components/User/UserList';
 import { EditUserForm } from '../../components/User/EditUserForm';
 import { CreateUserForm } from '../../components/User/CreateUserForm';
 import { ChangePasswordForm } from '../../components/User/ChangePasswordForm';
+import { ContextualHelp } from '../../components/IntelligentContext/ContextualHelp';
 import type { User } from '../../types/auth';
 import styles from './UsuarioPage.module.css';
 
@@ -174,6 +175,9 @@ export function UsuarioPage({ onBack }: UsuarioPageProps) {
       onCancel={handleChangePasswordCancel}
        />
     )}
+
+      {/* Ayuda contextual */}
+      <ContextualHelp page="usuario" userRole={currentUser?.rol as 'admin' | 'user'} />
     </div>
   );
 }

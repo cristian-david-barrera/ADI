@@ -12,6 +12,10 @@ type PageType = 'dashboard' | 'boletas' | 'usuario';
 function AppContent() {
   const { isAuthenticated, logout } = useAuth();
   const [currentPage, setCurrentPage] = useState<PageType>('dashboard');
+  const [selectedBoleta, setSelectedBoleta] = useState<any>(null);
+  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [showCreateBoleta, setShowCreateBoleta] = useState(false);
+  const [showMontoModal, setShowMontoModal] = useState(false);
 
   // Redirigir al dashboard cuando se autentica
   useEffect(() => {
@@ -38,10 +42,38 @@ function AppContent() {
     setCurrentPage('dashboard');
   };
 
+  const handleCreateBoleta = () => {
+    setCurrentPage('boletas');
+    setShowCreateBoleta(true);
+  };
+
+  const handleSelectBoleta = (boleta: any) => {
+    setSelectedBoleta(boleta);
+    // Aquí podrías abrir un modal o hacer scroll a la boleta
+  };
+
+  const handleSelectUser = (user: any) => {
+    setSelectedUser(user);
+    // Aquí podrías abrir el formulario de edición
+  };
+
+  const handleConfigMontos = () => {
+    setCurrentPage('boletas');
+    setShowMontoModal(true);
+  };
+
   const renderCurrentPage = () => {
     switch (currentPage) {
       case 'boletas':
-        return <BoletasPage onBack={handleBackToDashboard} />;
+        return (
+          <BoletasPage 
+            onBack={handleBackToDashboard}
+            initialShowCreate={showCreateBoleta}
+            onCreateShown={() => setShowCreateBoleta(false)}
+            initialShowMontoModal={showMontoModal}
+            onMontoModalShown={() => setShowMontoModal(false)}
+          />
+        );
       case 'usuario':
         return <UsuarioPage onBack={handleBackToDashboard} />;
       default:
@@ -50,7 +82,14 @@ function AppContent() {
   };
 
   return (
-    <Layout onLogout={handleLogout}>
+    <Layout 
+      onLogout={handleLogout}
+      onNavigate={handleNavigateToPage}
+      onCreateBoleta={handleCreateBoleta}
+      onSelectBoleta={handleSelectBoleta}
+      onSelectUser={handleSelectUser}
+      onConfigMontos={handleConfigMontos}
+    >
       {renderCurrentPage()}
     </Layout>
   );

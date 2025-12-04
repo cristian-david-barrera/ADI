@@ -1,4 +1,5 @@
 import { useAuth } from '../../context/AuthContext';
+import { ContextualHelp } from '../IntelligentContext/ContextualHelp';
 import styles from './Dashboard.module.css';
 
 interface DashboardCardProps {
@@ -54,6 +55,9 @@ export function Dashboard({ onNavigateToPage }: DashboardProps) {
           onClick={() => onNavigateToPage('usuario')}
         />
       </div>
+
+      {/* Ayuda contextual */}
+      <ContextualHelp page="dashboard" userRole={user?.rol as 'admin' | 'user'} />
     </div>
   );
 }

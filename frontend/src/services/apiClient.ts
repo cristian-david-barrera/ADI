@@ -25,8 +25,8 @@ apiClient.interceptors.response.use(
     if (error?.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      if (window.location.pathname !== '/') {
-        window.location.href = '/';
+      if (globalThis.location.pathname !== '/') {
+        globalThis.location.href = '/';
       }
     }
     return Promise.reject(error);

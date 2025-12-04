@@ -96,58 +96,64 @@ export function ChangePasswordForm({ onSuccess, onCancel }: ChangePasswordFormPr
             <h3 className={styles.sectionTitle}>🔒 Cambio de Contraseña</h3>
             <div className={styles.formGrid}>
               <div className={styles.formGroup}>
-                <label className={styles.label}>Contraseña Actual *</label>
-                <input
-                  type="password"
-                  className={`${styles.input} ${errors.currentPassword ? styles.inputError : ''}`}
-                  {...register('currentPassword', {
-                    required: 'La contraseña actual es requerida'
-                  })}
-                />
-                {errors.currentPassword && (
-                  <span className={styles.fieldError}>{errors.currentPassword.message}</span>
-                )}
+                <label className={styles.label}>
+                  Contraseña Actual *
+                  <input
+                    type="password"
+                    className={`${styles.input} ${errors.currentPassword ? styles.inputError : ''}`}
+                    {...register('currentPassword', {
+                      required: 'La contraseña actual es requerida'
+                    })}
+                  />
+                  {errors.currentPassword && (
+                    <span className={styles.fieldError}>{errors.currentPassword.message}</span>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>Nueva Contraseña *</label>
-                <input
-                  type="password"
-                  className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
-                  {...register('newPassword', {
-                    required: 'La nueva contraseña es requerida',
-                    minLength: { 
-                      value: 4, 
-                      message: 'La contraseña debe tener al menos 4 caracteres' 
-                    }
-                  })}
-                />
-                {errors.newPassword && (
-                  <span className={styles.fieldError}>{errors.newPassword.message}</span>
-                )}
-                {newPassword && newPassword.length > 0 && (
-                  <div className={styles.passwordHint}>
-                    💡 La contraseña será hasheada automáticamente
-                  </div>
-                )}
+                <label className={styles.label}>
+                  Nueva Contraseña *
+                  <input
+                    type="password"
+                    className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
+                    {...register('newPassword', {
+                      required: 'La nueva contraseña es requerida',
+                      minLength: { 
+                        value: 4, 
+                        message: 'La contraseña debe tener al menos 4 caracteres' 
+                      }
+                    })}
+                  />
+                  {errors.newPassword && (
+                    <span className={styles.fieldError}>{errors.newPassword.message}</span>
+                  )}
+                  {newPassword && newPassword.length > 0 && (
+                    <div className={styles.passwordHint}>
+                      💡 La contraseña será hasheada automáticamente
+                    </div>
+                  )}
+                </label>
               </div>
 
               <div className={styles.formGroup}>
-                <label className={styles.label}>Confirmar Nueva Contraseña *</label>
-                <input
-                  type="password"
-                  className={`${styles.input} ${errors.confirmPassword ? styles.inputError : ''}`}
-                  {...register('confirmPassword', {
-                    required: 'Confirmar la contraseña es requerido',
-                    validate: (value) => {
-                      const { newPassword } = getValues();
-                      return value === newPassword || 'Las contraseñas no coinciden';
-                    }
-                  })}
-                />
-                {errors.confirmPassword && (
-                  <span className={styles.fieldError}>{errors.confirmPassword.message}</span>
-                )}
+                <label className={styles.label}>
+                  Confirmar Nueva Contraseña *
+                  <input
+                    type="password"
+                    className={`${styles.input} ${errors.confirmPassword ? styles.inputError : ''}`}
+                    {...register('confirmPassword', {
+                      required: 'Confirmar la contraseña es requerido',
+                      validate: (value) => {
+                        const { newPassword } = getValues();
+                        return value === newPassword || 'Las contraseñas no coinciden';
+                      }
+                    })}
+                  />
+                  {errors.confirmPassword && (
+                    <span className={styles.fieldError}>{errors.confirmPassword.message}</span>
+                  )}
+                </label>
               </div>
             </div>
 

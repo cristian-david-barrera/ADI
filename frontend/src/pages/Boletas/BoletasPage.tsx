@@ -4,6 +4,7 @@ import { BoletaList } from '../../components/Boleta/BoletaList';
 import { CreateBoletaForm } from '../../components/Boleta/CreateBoletaForm';
 import { BoletaStats as BoletaStatsComponent } from '../../components/Boleta/BoletaStats';
 import { InfraccionMontoModal } from '../../components/Boleta/InfraccionMontoModal';
+import { ContextualHelp } from '../../components/IntelligentContext/ContextualHelp';
 import { boletaService } from '../../services/boletaService';
 import type { Boleta, BoletaStats as BoletaStatsType } from '../../types/boleta';
 import type { InfraccionMonto } from '../../hooks/useInfraccionMontos';
@@ -11,12 +12,22 @@ import styles from './BoletasPage.module.css';
 
 interface BoletasPageProps {
   onBack: () => void;
+  initialShowCreate?: boolean;
+  onCreateShown?: () => void;
+  initialShowMontoModal?: boolean;
+  onMontoModalShown?: () => void;
 }
 
-export function BoletasPage({ onBack }: BoletasPageProps) {
+export function BoletasPage({ 
+  onBack, 
+  initialShowCreate, 
+  onCreateShown,
+  initialShowMontoModal,
+  onMontoModalShown
+}: BoletasPageProps) {
   const { user } = useAuth();
-  const [showCreateForm, setShowCreateForm] = useState(false);
-  const [showMontoModal, setShowMontoModal] = useState(false);
+  const [showCreateForm, setShowCreateForm] = useState(initialShowCreate || false);
+  const [showMontoModal, setShowMontoModal] = useState(initialShowMontoModal || false);
   const [stats, setStats] = useState<BoletaStatsType | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -35,6 +46,20 @@ export function BoletasPage({ onBack }: BoletasPageProps) {
   useEffect(() => {
     loadStats();
   }, []);
+
+  useEffect(() => {
+    if (initialShowCreate) {
+      setShowCreateForm(true);
+      onCreateShown?.();
+    }
+  }, [initialShowCreate, onCreateShown]);
+
+  useEffect(() => {
+    if (initialShowMontoModal) {
+      setShowMontoModal(true);
+      onMontoModalShown?.();
+    }
+  }, [initialShowMontoModal, onMontoModalShown]);
 
   const handleCreateBoleta = () => {
     setShowCreateForm(true);
@@ -113,6 +138,9 @@ export function BoletasPage({ onBack }: BoletasPageProps) {
           onSave={handleMontoModalSave}
         />
       )}
+
+      {/* Ayuda contextual */}
+      <ContextualHelp page="boletas" userRole={user?.rol as 'admin' | 'user'} />
     </div>
   );
 }
